@@ -1,0 +1,28 @@
+{
+  "lines": [
+    {
+      "command": "docker compose run --rm ops bootstrap --before 2022-01-01",
+      "output": "9870 papers loaded\nmodel 1 promoted\n  trained on 4375 papers until 2021-04-13\n  better: macro-F1 +0.694 against random guesses, 95% interval +0.652 to +0.735, on 500 papers"
+    },
+    {
+      "command": "docker compose run --rm ops monitor",
+      "output": "model 1: ok\n  4995 papers published 2022-01-01 to 2026-10-06\n  macro-F1       0.777 at release, 0.765 now, change -0.012 (-0.045 to +0.026)\n  F1 fell most   cs.CL 0.82 to 0.72, cs.LG 0.54 to 0.46, cs.CR 0.90 to 0.83\n  known words    95.4% at release, 94.5% now, PSI 0.10\n  confidence     0.76 at release, 0.73 now, PSI 0.03\n  category mix   PSI 0.01 against the training papers\n  new words      llms (535), llm (433), prompting (89), agentic (61), rag (54), llama (51)"
+    },
+    {
+      "command": "docker compose run --rm ops train",
+      "output": "model 2 promoted\n  trained on 9370 papers until 2026-04-08\n  better: macro-F1 +0.050 against model 1, 95% interval +0.020 to +0.080, on 500 papers"
+    },
+    {
+      "command": "curl -s localhost:18000/v1/model | jq '{model, activated_by, reason}'",
+      "output": "{\n  \"model\": 2,\n  \"activated_by\": \"promotion\",\n  \"reason\": \"better: macro-F1 +0.050 against model 1, 95% interval +0.020 to +0.080, on 500 papers\"\n}"
+    },
+    {
+      "command": "docker compose run --rm ops rollback --reason 'just to show it'",
+      "output": "model 1 is active again"
+    },
+    {
+      "command": "docker compose run --rm ops models",
+      "output": "MODEL    TRAINED UNTIL  PAPERS  MACRO-F1  DECISION  GAIN (95% INTERVAL)\n    2    2026-04-08       9370     0.791  promoted  +0.050 (+0.020 to +0.080) against model 1\n    1 *  2021-04-13       4375     0.777  promoted  +0.694 (+0.652 to +0.735) against random guesses\n\nACTIVATED         MODEL  BY\n2026-12-25 20:12      1  rollback: just to show it\n2026-12-25 20:12      2  promotion\n2026-12-25 20:12      1  promotion"
+    }
+  ]
+}

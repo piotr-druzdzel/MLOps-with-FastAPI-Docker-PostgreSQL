@@ -1,0 +1,9 @@
+# Nothing goes into an image unless it is listed here.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!src
+!data/seed
+**/__pycache__

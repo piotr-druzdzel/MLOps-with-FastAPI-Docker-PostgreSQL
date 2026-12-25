@@ -1,0 +1,61 @@
+{
+  "machine": "Apple M5 Pro, 15 cores, Docker Desktop",
+  "papers": 1000000,
+  "rows": [
+    {
+      "papers_before": 0,
+      "keyset": {
+        "milliseconds": 0.039,
+        "blocks": 7
+      },
+      "offset": {
+        "milliseconds": 0.031,
+        "blocks": 7
+      }
+    },
+    {
+      "papers_before": 1000,
+      "keyset": {
+        "milliseconds": 0.034,
+        "blocks": 7
+      },
+      "offset": {
+        "milliseconds": 0.242,
+        "blocks": 158
+      }
+    },
+    {
+      "papers_before": 10000,
+      "keyset": {
+        "milliseconds": 0.026,
+        "blocks": 7
+      },
+      "offset": {
+        "milliseconds": 3.598,
+        "blocks": 1524
+      }
+    },
+    {
+      "papers_before": 100000,
+      "keyset": {
+        "milliseconds": 0.045,
+        "blocks": 7
+      },
+      "offset": {
+        "milliseconds": 35.672,
+        "blocks": 15177
+      }
+    },
+    {
+      "papers_before": 900000,
+      "keyset": {
+        "milliseconds": 0.036,
+        "blocks": 7
+      },
+      "offset": {
+        "milliseconds": 667.305,
+        "blocks": 136543
+      }
+    }
+  ]
+}

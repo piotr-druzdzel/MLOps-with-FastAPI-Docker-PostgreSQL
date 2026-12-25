@@ -1,0 +1,104 @@
+{
+  "machine": "Apple M5 Pro, 15 cores",
+  "equal_models": {
+    "pairs": 200,
+    "test_papers": 500,
+    "released_by_higher_score": 97,
+    "released_by_gate": 6
+  },
+  "better_models": {
+    "draws": 400,
+    "rows": [
+      {
+        "old_model_trained_until": 2018,
+        "true_gain": 0.0634,
+        "test_papers": 100,
+        "released": 0.46
+      },
+      {
+        "old_model_trained_until": 2018,
+        "true_gain": 0.0634,
+        "test_papers": 200,
+        "released": 0.685
+      },
+      {
+        "old_model_trained_until": 2018,
+        "true_gain": 0.0634,
+        "test_papers": 500,
+        "released": 0.9775
+      },
+      {
+        "old_model_trained_until": 2018,
+        "true_gain": 0.0634,
+        "test_papers": 1000,
+        "released": 1.0
+      },
+      {
+        "old_model_trained_until": 2018,
+        "true_gain": 0.0634,
+        "test_papers": 2000,
+        "released": 1.0
+      },
+      {
+        "old_model_trained_until": 2020,
+        "true_gain": 0.0373,
+        "test_papers": 100,
+        "released": 0.225
+      },
+      {
+        "old_model_trained_until": 2020,
+        "true_gain": 0.0373,
+        "test_papers": 200,
+        "released": 0.4475
+      },
+      {
+        "old_model_trained_until": 2020,
+        "true_gain": 0.0373,
+        "test_papers": 500,
+        "released": 0.765
+      },
+      {
+        "old_model_trained_until": 2020,
+        "true_gain": 0.0373,
+        "test_papers": 1000,
+        "released": 0.9725
+      },
+      {
+        "old_model_trained_until": 2020,
+        "true_gain": 0.0373,
+        "test_papers": 2000,
+        "released": 0.9975
+      },
+      {
+        "old_model_trained_until": 2022,
+        "true_gain": 0.0159,
+        "test_papers": 100,
+        "released": 0.1225
+      },
+      {
+        "old_model_trained_until": 2022,
+        "true_gain": 0.0159,
+        "test_papers": 200,
+        "released": 0.1825
+      },
+      {
+        "old_model_trained_until": 2022,
+        "true_gain": 0.0159,
+        "test_papers": 500,
+        "released": 0.325
+      },
+      {
+        "old_model_trained_until": 2022,
+        "true_gain": 0.0159,
+        "test_papers": 1000,
+        "released": 0.575
+      },
+      {
+        "old_model_trained_until": 2022,
+        "true_gain": 0.0159,
+        "test_papers": 2000,
+        "released": 0.835
+      }
+    ]
+  }
+}

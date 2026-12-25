@@ -1,0 +1,118 @@
+[project]
+name = "papershelf"
+version = "1.0.0"
+description = "Searches arXiv, keeps what it finds in PostgreSQL and learns which category a paper belongs to, with a model that is released, watched and rolled back."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Piotr Drużdżel" }]
+requires-python = ">=3.12"
+# What the service needs to run. Training needs scikit-learn as well (group "train"), the
+# service does not: it scores with NumPy alone, so its image stays small.
+dependencies = [
+    "alembic>=1.20.1",
+    "defusedxml>=0.7.1",
+    "fastapi>=0.168.5",
+    "httptools>=0.7.1",
+    "httpx>=0.29.0",
+    "numpy>=2.5.5",
+    "prometheus-client>=0.27.0",
+    "psycopg[binary]>=3.3.11",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy[asyncio]>=2.1.10",
+    "typer>=0.29.5",
+    "uvicorn>=0.58.0",
+    "uvloop>=0.24.0",
+]
+
+[project.scripts]
+papershelf = "papershelf.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.11.17,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+train = ["scikit-learn>=1.10.0", "threadpoolctl>=3.8.0"]
+report = ["matplotlib>=3.11.2"]
+dev = [
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+    "schemathesis>=4.36.5",
+    "testcontainers>=4.16.0",
+]
+# Only for the comparison with an embedding model: uv run --group embeddings ...
+embeddings = ["fastembed>=0.10.0"]
+
+[tool.uv]
+default-groups = ["dev", "train", "report"]
+
+# For developers: `uv run alembic revision --autogenerate -m "..."`. The service itself runs the
+# migrations with `papershelf migrate`, from the copy inside the package.
+[tool.alembic]
+script_location = "src/papershelf/db/migrations"
+prepend_sys_path = []
+file_template = "%%(rev)s_%%(slug)s"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W", # pycodestyle
+    "F",      # pyflakes: unused imports, undefined names
+    "I",      # import sorting
+    "B",      # bugbear: likely bugs
+    "UP",     # modern syntax for the target Python
+    "SIM",    # simplifications
+    "C4",     # comprehensions
+    "PTH",    # pathlib instead of os.path
+    "DTZ",    # naive datetimes
+    "ASYNC",  # blocking calls in async code
+    "S",      # security (bandit)
+    "BLE",    # blind `except:`
+    "T20",    # stray print()
+    "NPY",    # numpy
+    "RUF",    # ruff-specific
+]
+# `X` and `y` are the names every reader of scikit-learn code expects.
+ignore = ["N803", "N806"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests are made of asserts and start their own database container.
+"tests/**" = ["S101", "S105", "S106", "S603", "S607"]
+"scripts/**" = ["S101", "S603", "S607", "T20"]
+# Alembic writes the first draft of a migration, one column per line.
+"src/papershelf/db/migrations/versions/*" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"  # the oldest one supported: newer arguments of the library are errors
+strict = true
+files = ["src", "tests", "scripts"]
+warn_unreachable = true
+mypy_path = "tests:scripts"
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*", "threadpoolctl.*", "fastembed.*", "defusedxml.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests", "scripts"]
+addopts = "-ra --strict-markers --strict-config -m 'not e2e'"
+markers = ["e2e: starts the whole compose stack, run with `pytest -m e2e`"]
+anyio_mode = "auto"
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+source = ["papershelf"]
+branch = true
+concurrency = ["thread", "greenlet"]  # SQLAlchemy runs its asynchronous calls in greenlets
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

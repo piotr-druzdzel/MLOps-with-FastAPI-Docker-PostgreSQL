@@ -1,0 +1,27 @@
+# Added to compose.yaml by the end-to-end test: arXiv is replaced by a stand-in from the tests.
+# Everything else is the real thing, the three seconds between two requests included.
+
+services:
+  worker:
+    environment:
+      PAPERSHELF_ARXIV_URL: http://arxiv:8080/api/query
+    depends_on:
+      arxiv: { condition: service_healthy }
+
+  arxiv:
+    image: python:3.13.18-slim-trixie@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+    command: [python, /fake_arxiv.py, "8080"]
+    volumes:
+      - ./tests/fake_arxiv.py:/fake_arxiv.py:ro
+    networks: [outside]
+    ports:
+      - "127.0.0.1:${PAPERSHELF_ARXIV_PORT:-18001}:8080"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request as r; r.urlopen("http://127.0.0.1:8080/log", timeout=3)
+      interval: 10s
+      start_period: 30s
+      start_interval: 500ms

@@ -1,0 +1,40 @@
+{
+  "machine": "Apple M5 Pro, 15 cores",
+  "images": {
+    "papershelf": {
+      "compressed_mb": 93,
+      "unpacked_mb": 332
+    },
+    "papershelf-train": {
+      "compressed_mb": 157,
+      "unpacked_mb": 560
+    }
+  },
+  "seconds_from_empty_volumes": {
+    "ready": 3.8,
+    "first_model": 8.8,
+    "command": 9.7
+  },
+  "requests": [
+    {
+      "command": "curl -s localhost:18000/v1/searches \\\n    --json '{\"query\": \"cat:cs.RO AND abs:grasping\", \"max_results\": 50}' | jq '{id, status}'",
+      "output": "{\n  \"id\": \"01a2af00-2cfe-7549-8ba1-6381b91df1c3\",\n  \"status\": \"queued\"\n}"
+    },
+    {
+      "command": "curl -s localhost:18000/v1/searches/01a2af00-2cfe-7549-8ba1-6381b91df1c3 \\\n    | jq '{status, total_results, papers_found}'",
+      "output": "{\n  \"status\": \"succeeded\",\n  \"total_results\": 3695,\n  \"papers_found\": 50\n}"
+    },
+    {
+      "command": "curl -s 'localhost:18000/v1/searches/01a2af00-2cfe-7549-8ba1-6381b91df1c3/papers?limit=3' \\\n    | jq -c '.items[] | [.arxiv_id, .primary_category, .title[:60]]'",
+      "output": "[\"2612.41434\",\"cs.RO\",\"ProDigi: Towards Generalized Dexterous Manipulation with Age\"]\n[\"2612.41331\",\"cs.RO\",\"GroundedRUA: Local Physical Grounding for Long-Horizon Robot\"]\n[\"2612.41306\",\"cs.RO\",\"A two-finger harvesting end-effector with belt-driven active\"]"
+    },
+    {
+      "command": "curl -s localhost:18000/v1/predictions --json '{\n    \"title\": \"Grasp planning for a two-finger gripper in cluttered bins\",\n    \"abstract\": \"The robot finds a collision-free path for its arm from a single depth image.\"\n  }' | jq -c '.ranking[], .evidence[]'",
+      "output": "{\"category\":\"cs.RO\",\"name\":\"Robotics\",\"probability\":0.9983}\n{\"category\":\"quant-ph\",\"name\":\"Quantum Physics\",\"probability\":0.0005}\n{\"category\":\"cs.AI\",\"name\":\"Artificial Intelligence\",\"probability\":0.0003}\n{\"term\":\"robot\",\"weight\":1.841}\n{\"term\":\"planning\",\"weight\":1.335}\n{\"term\":\"grasp\",\"weight\":0.875}\n{\"term\":\"the robot\",\"weight\":0.661}\n{\"term\":\"planning for\",\"weight\":0.622}"
+    },
+    {
+      "command": "curl -s 'localhost:18000/v1/papers?limit=1000' | jq",
+      "output": "{\n  \"type\": \"/problems/invalid-request\",\n  \"title\": \"The request is not valid\",\n  \"status\": 422,\n  \"detail\": \"1 field is not valid\",\n  \"instance\": \"/v1/papers\",\n  \"request_id\": \"fe7f3b840fae4ed0a35b0fa2a3c0501f\",\n  \"errors\": [\n    {\n      \"where\": \"query.limit\",\n      \"message\": \"Input should be less than or equal to 100\"\n    }\n  ]\n}"
+    }
+  ]
+}

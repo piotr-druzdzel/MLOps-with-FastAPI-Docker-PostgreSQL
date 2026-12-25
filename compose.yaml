@@ -1,0 +1,149 @@
+# The whole service on one machine:
+#
+#     docker compose up --build --wait
+#
+# Nothing has to be configured. The password of the database is made up at the first start and
+# stays in a volume that only these containers see. `.env.example` lists what can be changed.
+
+name: papershelf
+
+x-app: &app
+  image: papershelf
+  build:
+    context: .
+    target: serve
+  environment: &environment
+    PAPERSHELF_DATABASE_URL: postgresql+psycopg://papershelf@db:5432/papershelf
+    PAPERSHELF_LOG_LEVEL: ${PAPERSHELF_LOG_LEVEL:-INFO}
+  volumes:
+    - secrets:/run/secrets:ro
+  networks: [data]
+  # Whatever runs inside cannot write to its image, become root or keep a capability.
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+x-postgres: &postgres
+  image: postgres:18.7-alpine3.24@sha256:35e905948140421ac0f2eb620a4c387d3d9de12d20e6654f14917dbd2851e0df
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  api:
+    <<: *app
+    environment:
+      <<: *environment
+      PAPERSHELF_HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:${PAPERSHELF_PORT:-18000}:8000"
+    networks: [data, outside]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request as r; r.urlopen("http://127.0.0.1:8000/health/ready", timeout=3)
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      start_interval: 1s
+
+  # Sends searches to arXiv. More of them do not ask more often: `--scale worker=3` is safe.
+  worker:
+    <<: *app
+    command: [work]
+    environment:
+      <<: *environment
+      PAPERSHELF_ARXIV_URL: ${PAPERSHELF_ARXIV_URL:-https://export.arxiv.org/api/query}
+    networks: [data, outside]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      # The worker needs no model. But `up --wait` takes a container that has ended for a failure,
+      # unless another one waits for its end. If the training fails, the worker starts all the same.
+      bootstrap: { condition: service_completed_successfully, required: false }
+    restart: unless-stopped
+    healthcheck:
+      # The worker touches this file whenever it has talked to the database.
+      test: ["CMD-SHELL", 'test -n "$$(find /tmp/papershelf-worker.alive -mmin -1)"']
+      interval: 10s
+      start_period: 30s
+      start_interval: 1s
+
+  db:
+    <<: *postgres
+    user: postgres
+    environment:
+      POSTGRES_USER: papershelf
+      POSTGRES_DB: papershelf
+      POSTGRES_PASSWORD_FILE: /run/secrets/papershelf_database_password
+      # Sort by code point: the same on every platform, and indexes survive an upgrade.
+      POSTGRES_INITDB_ARGS: --locale-provider=builtin --locale=C.UTF-8
+    volumes:
+      - database:/var/lib/postgresql
+      - secrets:/run/secrets:ro
+    tmpfs:
+      - /tmp
+      - /run/postgresql:uid=70,gid=70
+    networks: [data]
+    depends_on:
+      password: { condition: service_completed_successfully }
+    restart: unless-stopped
+    healthcheck:
+      # Over TCP: the first start uses a temporary server that listens on a socket only.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "papershelf"]
+      interval: 10s
+      start_period: 60s
+      start_interval: 500ms
+
+  # --- These run once and exit ---
+
+  password:
+    <<: *postgres
+    network_mode: none
+    # The image declares a volume here. Without this line every `down` would leave an empty one.
+    tmpfs: [/var/lib/postgresql]
+    volumes:
+      - secrets:/run/secrets
+    entrypoint: [sh, -ec]
+    command:
+      - |
+        file=/run/secrets/papershelf_database_password
+        test -s $$file || head -c 24 /dev/urandom | base64 > $$file
+
+  migrate:
+    <<: *app
+    command: [migrate]
+    depends_on:
+      db: { condition: service_healthy }
+
+  # Loads the seed papers and trains the first model. Does nothing if a model is active.
+  bootstrap: &train
+    <<: *app
+    image: papershelf-train
+    build:
+      context: .
+      target: train
+    command: [bootstrap]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  # For commands: `docker compose run --rm ops train`, `... ops monitor`, `... ops models`.
+  ops:
+    <<: *train
+    command: [--help]
+    profiles: [ops]
+
+networks:
+  # The database and the training have no way to the internet.
+  data:
+    internal: true
+  outside:
+
+volumes:
+  database:
+  secrets:

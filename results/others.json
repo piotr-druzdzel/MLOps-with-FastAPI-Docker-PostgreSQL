@@ -1,0 +1,382 @@
+{
+  "scored_papers": 13138,
+  "per_category": {
+    "cs.AI": 1671,
+    "cs.CL": 1592,
+    "cs.CR": 1341,
+    "cs.CV": 1625,
+    "cs.DB": 1252,
+    "cs.LG": 803,
+    "cs.RO": 1526,
+    "cs.SE": 1661,
+    "quant-ph": 1484,
+    "stat.ML": 183
+  },
+  "macro_f1": {
+    "never": 0.7327,
+    "gate": 0.7678,
+    "always": 0.7774
+  },
+  "gains": {
+    "gate_over_never": {
+      "value": 0.0351,
+      "low": 0.0276,
+      "high": 0.0429
+    },
+    "always_over_gate": {
+      "value": 0.0095,
+      "low": 0.005,
+      "high": 0.0141
+    }
+  },
+  "steps": [
+    {
+      "from": "2019-01-01",
+      "papers": 894,
+      "released": true,
+      "macro_f1": {
+        "never": 0.7853,
+        "gate": 0.7853,
+        "always": 0.7853
+      },
+      "f1_of_the_newest_model": {
+        "cs.AI": 0.5962,
+        "cs.CL": 0.8474,
+        "cs.CR": 0.8784,
+        "cs.CV": 0.8116,
+        "cs.DB": 0.8076,
+        "cs.LG": 0.4489,
+        "cs.RO": 0.8985,
+        "cs.SE": 0.8029,
+        "quant-ph": 0.9757
+      }
+    },
+    {
+      "from": "2019-07-01",
+      "papers": 774,
+      "released": false,
+      "macro_f1": {
+        "never": 0.7934,
+        "gate": 0.7934,
+        "always": 0.8002
+      },
+      "f1_of_the_newest_model": {
+        "cs.AI": 0.6423,
+        "cs.CL": 0.8946,
+        "cs.CR": 0.8606,
+        "cs.CV": 0.7654,
+        "cs.DB": 0.81,
+        "cs.LG": 0.5019,
+        "cs.RO": 0.8747,
+        "cs.SE": 0.8758,
+        "quant-ph": 0.9767
+      }
+    },
+    {
+      "from": "2020-01-01",
+      "papers": 847,
+      "released": false,
+      "macro_f1": {
+        "never": 0.7428,
+        "gate": 0.7428,
+        "always": 0.7552
+      },
+      "f1_of_the_newest_model": {
+        "cs.AI": 0.6258,
+        "cs.CL": 0.8272,
+        "cs.CR": 0.8069,
+        "cs.CV": 0.7365,
+        "cs.DB": 0.8547,
+        "cs.LG": 0.4038,
+        "cs.RO": 0.8173,
+        "cs.SE": 0.7918,
+        "quant-ph": 0.9332
+      }
+    },
+    {
+      "from": "2020-07-01",
+      "papers": 783,
+      "released": false,
+      "macro_f1": {
+        "never": 0.7998,
+        "gate": 0.7998,
+        "always": 0.8209
+      },
+      "f1_of_the_newest_model": {
+        "cs.AI": 0.6235,
+        "cs.CL": 0.8991,
+        "cs.CR": 0.9091,
+        "cs.CV": 0.7688,
+        "cs.DB": 0.8402,
+        "cs.LG": 0.6624,
+        "cs.RO": 0.8488,
+        "cs.SE": 0.8433,
+        "quant-ph": 0.9933
+      }
+    },
+    {
+      "from": "2021-01-01",
+      "papers": 816,
+      "released": false,
+      "macro_f1": {
+        "never": 0.7496,
+        "gate": 0.7496,
+        "always": 0.7828
+      },
+      "f1_of_the_newest_model": {
+        "cs.AI": 0.6552,
+        "cs.CL": 0.9123,
+        "cs.CR": 0.8947,
+        "cs.CV": 0.8325,
+        "cs.DB": 0.8426,
+        "cs.LG": 0.4474,
+        "cs.RO": 0.887,
+        "cs.SE": 0.861,
+        "quant-ph": 0.9832,
+        "stat.ML": 0.5117
+      }
+    },
+    {
+      "from": "2021-07-01",
+      "papers": 787,
+      "released": true,
+      "macro_f1": {
+        "never": 0.7589,
+        "gate": 0.7839,
+        "always": 0.7839
+      },
+      "f1_of_the_newest_model": {
+        "cs.AI": 0.659,
+        "cs.CL": 0.8853,
+        "cs.CR": 0.8335,
+        "cs.CV": 0.8123,
+        "cs.DB": 0.8532,
+        "cs.LG": 0.4701,
+        "cs.RO": 0.8758,
+        "cs.SE": 0.8652,
+        "quant-ph": 0.9834,
+        "stat.ML": 0.6015
+      }
+    },
+    {
+      "from": "2022-01-01",
+      "papers": 773,
+      "released": false,
+      "macro_f1": {
+        "never": 0.7275,
+        "gate": 0.7795,
+        "always": 0.7932
+      },
+      "f1_of_the_newest_model": {
+        "cs.AI": 0.5564,
+        "cs.CL": 0.8516,
+        "cs.CR": 0.8097,
+        "cs.CV": 0.8377,
+        "cs.DB": 0.8244,
+        "cs.LG": 0.6093,
+        "cs.RO": 0.8908,
+        "cs.SE": 0.8644,
+        "quant-ph": 0.9762,
+        "stat.ML": 0.712
+      }
+    },
+    {
+      "from": "2022-07-01",
+      "papers": 712,
+      "released": false,
+      "macro_f1": {
+        "never": 0.748,
+        "gate": 0.7854,
+        "always": 0.8034
+      },
+      "f1_of_the_newest_model": {
+        "cs.AI": 0.5808,
+        "cs.CL": 0.805,
+        "cs.CR": 0.815,
+        "cs.CV": 0.8209,
+        "cs.DB": 0.851,
+        "cs.LG": 0.6011,
+        "cs.RO": 0.8973,
+        "cs.SE": 0.8152,
+        "quant-ph": 0.9798,
+        "stat.ML": 0.8676
+      }
+    },
+    {
+      "from": "2023-01-01",
+      "papers": 761,
+      "released": false,
+      "macro_f1": {
+        "never": 0.735,
+        "gate": 0.768,
+        "always": 0.7709
+      },
+      "f1_of_the_newest_model": {
+        "cs.AI": 0.5672,
+        "cs.CL": 0.8185,
+        "cs.CR": 0.8099,
+        "cs.CV": 0.8282,
+        "cs.DB": 0.7883,
+        "cs.LG": 0.5273,
+        "cs.RO": 0.8608,
+        "cs.SE": 0.8527,
+        "quant-ph": 0.9572,
+        "stat.ML": 0.6988
+      }
+    },
+    {
+      "from": "2023-07-01",
+      "papers": 775,
+      "released": true,
+      "macro_f1": {
+        "never": 0.7405,
+        "gate": 0.7782,
+        "always": 0.7782
+      },
+      "f1_of_the_newest_model": {
+        "cs.AI": 0.5983,
+        "cs.CL": 0.7853,
+        "cs.CR": 0.772,
+        "cs.CV": 0.8399,
+        "cs.DB": 0.8603,
+        "cs.LG": 0.4967,
+        "cs.RO": 0.8323,
+        "cs.SE": 0.8354,
+        "quant-ph": 0.979,
+        "stat.ML": 0.7831
+      }
+    },
+    {
+      "from": "2024-01-01",
+      "papers": 754,
+      "released": false,
+      "macro_f1": {
+        "never": 0.7534,
+        "gate": 0.7818,
+        "always": 0.7985
+      },
+      "f1_of_the_newest_model": {
+        "cs.AI": 0.6328,
+        "cs.CL": 0.747,
+        "cs.CR": 0.841,
+        "cs.CV": 0.8523,
+        "cs.DB": 0.869,
+        "cs.LG": 0.5962,
+        "cs.RO": 0.9057,
+        "cs.SE": 0.8437,
+        "quant-ph": 0.9843,
+        "stat.ML": 0.7134
+      }
+    },
+    {
+      "from": "2024-07-01",
+      "papers": 768,
+      "released": false,
+      "macro_f1": {
+        "never": 0.7065,
+        "gate": 0.7136,
+        "always": 0.7308
+      },
+      "f1_of_the_newest_model": {
+        "cs.AI": 0.5263,
+        "cs.CL": 0.6672,
+        "cs.CR": 0.8218,
+        "cs.CV": 0.8489,
+        "cs.DB": 0.8368,
+        "cs.LG": 0.3521,
+        "cs.RO": 0.9202,
+        "cs.SE": 0.8915,
+        "quant-ph": 1.0,
+        "stat.ML": 0.443
+      }
+    },
+    {
+      "from": "2025-01-01",
+      "papers": 814,
+      "released": true,
+      "macro_f1": {
+        "never": 0.7191,
+        "gate": 0.8082,
+        "always": 0.8082
+      },
+      "f1_of_the_newest_model": {
+        "cs.AI": 0.6349,
+        "cs.CL": 0.7149,
+        "cs.CR": 0.8244,
+        "cs.CV": 0.8613,
+        "cs.DB": 0.8802,
+        "cs.LG": 0.5365,
+        "cs.RO": 0.9426,
+        "cs.SE": 0.8771,
+        "quant-ph": 0.9895,
+        "stat.ML": 0.8201
+      }
+    },
+    {
+      "from": "2025-07-01",
+      "papers": 873,
+      "released": false,
+      "macro_f1": {
+        "never": 0.7292,
+        "gate": 0.7783,
+        "always": 0.7894
+      },
+      "f1_of_the_newest_model": {
+        "cs.AI": 0.5491,
+        "cs.CL": 0.7046,
+        "cs.CR": 0.8773,
+        "cs.CV": 0.8248,
+        "cs.DB": 0.905,
+        "cs.LG": 0.4947,
+        "cs.RO": 0.9221,
+        "cs.SE": 0.8665,
+        "quant-ph": 0.9672,
+        "stat.ML": 0.7832
+      }
+    },
+    {
+      "from": "2026-01-01",
+      "papers": 955,
+      "released": false,
+      "macro_f1": {
+        "never": 0.6926,
+        "gate": 0.7609,
+        "always": 0.7784
+      },
+      "f1_of_the_newest_model": {
+        "cs.AI": 0.4961,
+        "cs.CL": 0.6511,
+        "cs.CR": 0.8282,
+        "cs.CV": 0.8648,
+        "cs.DB": 0.8624,
+        "cs.LG": 0.5456,
+        "cs.RO": 0.868,
+        "cs.SE": 0.8483,
+        "quant-ph": 0.9692,
+        "stat.ML": 0.85
+      }
+    },
+    {
+      "from": "2026-07-01",
+      "papers": 1052,
+      "released": true,
+      "macro_f1": {
+        "never": 0.681,
+        "gate": 0.745,
+        "always": 0.745
+      },
+      "f1_of_the_newest_model": {
+        "cs.AI": 0.3818,
+        "cs.CL": 0.6578,
+        "cs.CR": 0.8185,
+        "cs.CV": 0.7343,
+        "cs.DB": 0.9011,
+        "cs.LG": 0.4792,
+        "cs.RO": 0.9148,
+        "cs.SE": 0.8191,
+        "quant-ph": 0.9743,
+        "stat.ML": 0.7692
+      }
+    }
+  ]
+}

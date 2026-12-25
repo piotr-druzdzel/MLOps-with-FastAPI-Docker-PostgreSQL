@@ -1,0 +1,162 @@
+{
+  "workers": 4,
+  "searches": {
+    "succeeded": 8
+  },
+  "requests": [
+    {
+      "worker": 3,
+      "started": 0.0,
+      "finished": 0.405,
+      "refused": false
+    },
+    {
+      "worker": 2,
+      "started": 3.439,
+      "finished": 3.842,
+      "refused": false
+    },
+    {
+      "worker": 4,
+      "started": 6.865,
+      "finished": 7.269,
+      "refused": false
+    },
+    {
+      "worker": 1,
+      "started": 10.291,
+      "finished": 10.695,
+      "refused": false
+    },
+    {
+      "worker": 3,
+      "started": 13.707,
+      "finished": 14.109,
+      "refused": false
+    },
+    {
+      "worker": 2,
+      "started": 17.124,
+      "finished": 17.529,
+      "refused": false
+    },
+    {
+      "worker": 4,
+      "started": 20.545,
+      "finished": 20.946,
+      "refused": false
+    },
+    {
+      "worker": 1,
+      "started": 23.96,
+      "finished": 24.366,
+      "refused": false
+    },
+    {
+      "worker": 3,
+      "started": 27.38,
+      "finished": 27.783,
+      "refused": false
+    },
+    {
+      "worker": 2,
+      "started": 30.798,
+      "finished": 31.201,
+      "refused": true
+    },
+    {
+      "worker": 4,
+      "started": 46.214,
+      "finished": 46.618,
+      "refused": false
+    },
+    {
+      "worker": 1,
+      "started": 49.631,
+      "finished": 50.036,
+      "refused": false
+    },
+    {
+      "worker": 3,
+      "started": 53.047,
+      "finished": 53.452,
+      "refused": false
+    },
+    {
+      "worker": 2,
+      "started": 56.465,
+      "finished": 56.867,
+      "refused": false
+    },
+    {
+      "worker": 4,
+      "started": 59.881,
+      "finished": 60.286,
+      "refused": false
+    },
+    {
+      "worker": 1,
+      "started": 63.298,
+      "finished": 63.703,
+      "refused": false
+    },
+    {
+      "worker": 3,
+      "started": 66.715,
+      "finished": 67.12,
+      "refused": false
+    },
+    {
+      "worker": 2,
+      "started": 70.134,
+      "finished": 70.537,
+      "refused": false
+    },
+    {
+      "worker": 4,
+      "started": 73.549,
+      "finished": 73.95,
+      "refused": false
+    },
+    {
+      "worker": 1,
+      "started": 76.963,
+      "finished": 77.363,
+      "refused": false
+    },
+    {
+      "worker": 3,
+      "started": 80.378,
+      "finished": 80.781,
+      "refused": false
+    },
+    {
+      "worker": 2,
+      "started": 83.797,
+      "finished": 84.201,
+      "refused": false
+    },
+    {
+      "worker": 4,
+      "started": 87.215,
+      "finished": 87.617,
+      "refused": false
+    },
+    {
+      "worker": 1,
+      "started": 90.629,
+      "finished": 91.034,
+      "refused": false
+    },
+    {
+      "worker": 2,
+      "started": 94.049,
+      "finished": 94.452,
+      "refused": false
+    }
+  ],
+  "shortest_pause": 3.011,
+  "most_at_once": 1,
+  "retry_after": 15,
+  "pause_after_refusal": 15.013
+}

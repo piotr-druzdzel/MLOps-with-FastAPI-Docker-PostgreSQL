@@ -1,0 +1,36 @@
+{
+  "rows": [
+    {
+      "test_papers": 250,
+      "releases": 4,
+      "macro_f1": {
+        "gate": 0.7731,
+        "always": 0.7867
+      }
+    },
+    {
+      "test_papers": 500,
+      "releases": 5,
+      "macro_f1": {
+        "gate": 0.7778,
+        "always": 0.784
+      }
+    },
+    {
+      "test_papers": 1000,
+      "releases": 4,
+      "macro_f1": {
+        "gate": 0.7711,
+        "always": 0.7776
+      }
+    },
+    {
+      "test_papers": 2000,
+      "releases": 3,
+      "macro_f1": {
+        "gate": 0.7682,
+        "always": 0.7755
+      }
+    }
+  ]
+}

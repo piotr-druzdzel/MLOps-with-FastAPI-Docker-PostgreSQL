@@ -1,0 +1,24 @@
+{
+  "file": "papers.jsonl.xz",
+  "sha256": "f2b3b881c13ffb4d4c7a5ac8c4c9cdb92386b50a6a35cd1ed58adda405260016",
+  "papers": 9870,
+  "per_category": {
+    "cs.AI": 998,
+    "cs.CL": 1000,
+    "cs.CR": 1000,
+    "cs.CV": 1000,
+    "cs.DB": 1000,
+    "cs.LG": 1000,
+    "cs.RO": 1000,
+    "cs.SE": 1000,
+    "quant-ph": 1000,
+    "stat.ML": 872
+  },
+  "published_from": "2017-01-01T03:04:33+00:00",
+  "published_until": "2026-10-06T19:42:36+00:00",
+  "rule": "for each category, the first 25 papers of every quarter from 2017 to 2026 that have it as their primary category; without texts that contain an e-mail address, and without author names",
+  "source": "https://export.arxiv.org/api/query",
+  "retrieved": "2026-12-25",
+  "licence": "CC0-1.0",
+  "licence_stated_at": "https://info.arxiv.org/help/api/tou.html"
+}
