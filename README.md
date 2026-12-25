@@ -154,6 +154,7 @@ flowchart LR
 A search is a row that waits until a worker takes it. The client gets an address at once and the papers a little later:
 
 ```mermaid
+%%{init: {"sequence": {"mirrorActors": false, "diagramMarginY": 52, "diagramMarginX": 10, "actorMargin": 30, "width": 120}}}%%
 sequenceDiagram
     participant C as Client
     participant A as API
@@ -161,18 +162,18 @@ sequenceDiagram
     participant W as Worker
     participant X as arXiv
     C->>A: POST /v1/searches
-    A->>P: Is the same question waiting, running or answered today?
+    A->>P: Is the same question waiting,<br/>running or answered today?
     A->>P: No: store the search as queued
-    A-->>C: 202, Location: /v1/searches/{id}
-    W->>P: SELECT ... FOR UPDATE SKIP LOCKED
-    P-->>W: the search, on loan for 60 seconds
+    A-->>C: 202, Location:<br/>/v1/searches/{id}
+    W->>P: SELECT ... FOR UPDATE<br/>SKIP LOCKED
+    P-->>W: the search, on loan<br/>for 60 seconds
     loop every page
-        W->>P: take the lock, wait for the end of the pause
+        W->>P: take the lock, wait for<br/>the end of the pause
         W->>X: GET /api/query
         X-->>W: Atom feed
-        W->>P: next request in 3 seconds, free the lock
+        W->>P: next request in 3 seconds,<br/>free the lock
     end
-    W->>P: papers, links and status in one transaction
+    W->>P: papers, links and status<br/>in one transaction
     C->>A: GET /v1/searches/{id}
     A-->>C: 200, succeeded
 ```
@@ -420,7 +421,7 @@ You need Docker 25 or newer, with Compose. Nothing has to be configured: the dat
 docker compose up --build --wait
 docker compose run --rm ops --help      # commands of the operator
 docker compose up --wait --scale worker=3
-docker compose down                     # --volumes deletes the stored papers and models as well
+docker compose down                     # --volumes deletes papers and models too
 ```
 
 To work on the code you also need [uv](https://docs.astral.sh/uv/):
